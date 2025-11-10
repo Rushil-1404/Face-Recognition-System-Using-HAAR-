@@ -1,0 +1,5 @@
+opencv-python
+numpy
+# Optional backends:
+dlib
+mediapipe
