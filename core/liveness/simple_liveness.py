@@ -9,8 +9,15 @@ log = logging.getLogger(__name__)
 class SimpleLiveness(BaseLiveness):
     """
     Simple heuristic liveness check using Laplacian variance (sharpness).
-    Highly printed/spoofed faces tend to be blurry or lack texture variation.
-    This is a PLACEHOLDER - production systems require proper anti-spoofing models.
+
+    Printed/spoofed faces often lack high-frequency texture compared to live faces,
+    resulting in lower Laplacian variance. This heuristic is a PLACEHOLDER only and
+    has high false-positive/negative rates in real-world conditions.
+
+    WARNING: Do NOT rely on this for security-critical applications.
+    Production anti-spoofing requires dedicated models trained on spoof datasets
+    (e.g., ChaLearn, NUAA), IR sensors, depth cameras, or certified solutions
+    such as Microsoft Azure Face API liveness or commercial SDKs.
     """
 
     def __init__(self, blur_threshold: float = 100.0):

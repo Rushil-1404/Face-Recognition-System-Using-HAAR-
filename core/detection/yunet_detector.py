@@ -37,14 +37,19 @@ class YuNetDetector(BaseDetector):
 
     def _get_default_model(self) -> str:
         import os
-        paths = [
-            os.path.join(cv2.data.haarcascades, '..', '..', 'lib', 'python3', 'dist-packages',
-                         'cv2', 'data', 'face_detection_yunet_2023mar.onnx'),
+        # Search common locations for the YuNet ONNX model
+        search_dirs = [
+            os.getcwd(),
+            os.path.join(os.path.expanduser('~'), '.cache', 'face_models'),
+            os.path.dirname(os.path.abspath(__file__)),
         ]
-        for p in paths:
-            if os.path.isfile(p):
-                return p
-        return "face_detection_yunet_2023mar.onnx"
+        model_name = "face_detection_yunet_2023mar.onnx"
+        for d in search_dirs:
+            candidate = os.path.join(d, model_name)
+            if os.path.isfile(candidate):
+                return candidate
+        # Return filename only; will fail with clear error from _init_detector
+        return model_name
 
     def detect(self, frame_bgr) -> List[Detection]:
         if self._detector is None:
