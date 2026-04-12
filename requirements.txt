@@ -1,5 +1,26 @@
-opencv-python
-numpy
-# Optional backends:
-dlib
-mediapipe
+# Core
+opencv-contrib-python>=4.5.0
+numpy>=1.21.0
+
+# Face detection optional backends
+# dlib  # Uncomment if using dlib CNN backend
+mediapipe>=0.9.0
+
+# Face recognition (cv2.face.LBPHFaceRecognizer requires opencv-contrib-python)
+scikit-learn>=1.0.0
+
+# Expression analysis
+fer>=22.5.1           # FER expression library
+tensorflow>=2.8.0     # Required by FER
+
+# Optional: DeepFace backend (heavier but more accurate)
+# deepface>=0.0.75
+
+# Configuration
+pyyaml>=6.0
+
+# Utilities
+imutils>=0.5.4
+
+# Testing
+pytest>=7.0.0

@@ -1,0 +1,16 @@
+detection:
+  backend: "yunet"
+  min_confidence: 0.7
+
+recognition:
+  backend: "embedding"
+  threshold: 0.65
+
+expression:
+  enabled: true
+  backend: "fer"
+  min_confidence: 0.5
+
+tracking:
+  enabled: true
+  max_disappeared: 50
