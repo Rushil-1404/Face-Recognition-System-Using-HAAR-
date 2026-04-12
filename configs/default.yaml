@@ -1,0 +1,41 @@
+camera:
+  source: 0
+  width: 1280
+  height: 720
+  fps: 30
+
+detection:
+  backend: "haar"        # haar | yunet
+  min_confidence: 0.6
+  min_face_size: 30
+
+recognition:
+  backend: "lbph"        # lbph | embedding
+  threshold: 0.55
+  unknown_label: "Unknown"
+  model_path: "data/models/lbph_model.yml"
+  embeddings_path: "data/embeddings/embeddings.pkl"
+
+expression:
+  enabled: true
+  backend: "fer"         # fer | deepface
+  min_confidence: 0.4
+
+liveness:
+  enabled: false
+  backend: "simple"      # simple
+
+tracking:
+  enabled: true
+  max_disappeared: 30
+
+logging:
+  save_events: true
+  file: "data/events.csv"
+  level: "INFO"
+
+display:
+  show_fps: true
+  show_confidence: true
+  show_expression: true
+  show_liveness: false

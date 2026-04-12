@@ -1,0 +1,13 @@
+detection:
+  backend: "haar"
+  min_confidence: 0.5
+
+recognition:
+  backend: "lbph"
+
+expression:
+  enabled: false
+
+tracking:
+  enabled: true
+  max_disappeared: 20

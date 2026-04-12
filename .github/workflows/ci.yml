@@ -1,0 +1,43 @@
+name: CI
+
+on:
+  push:
+    branches: [main, 'copilot/**']
+  pull_request:
+    branches: [main]
+
+jobs:
+  lint-and-test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ['3.9', '3.10']
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install core dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install opencv-contrib-python numpy pyyaml scikit-learn imutils pytest
+
+      - name: Install optional dependencies (graceful failure allowed)
+        run: |
+          pip install fer || echo "fer install failed - expression tests will use fallback"
+          pip install mediapipe || echo "mediapipe install failed"
+        continue-on-error: true
+
+      - name: Lint with flake8
+        run: |
+          pip install flake8
+          flake8 core/ app/ scripts/ tests/ --max-line-length=120 --ignore=E501,W503,E203 --exclude=mp-env
+        continue-on-error: true
+
+      - name: Run tests
+        run: |
+          pytest tests/ -v --tb=short
