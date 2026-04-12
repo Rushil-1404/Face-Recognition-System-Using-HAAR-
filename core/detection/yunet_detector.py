@@ -59,10 +59,14 @@ class YuNetDetector(BaseDetector):
         if faces is None:
             return dets
         for face in faces:
-            x1 = int(face[0]); y1 = int(face[1])
-            x2 = int(face[0] + face[2]); y2 = int(face[1] + face[3])
+            x1 = int(face[0])
+            y1 = int(face[1])
+            x2 = int(face[0] + face[2])
+            y2 = int(face[1] + face[3])
             score = float(face[14]) if len(face) > 14 else 1.0
-            x1 = max(0, x1); y1 = max(0, y1)
-            x2 = min(w - 1, x2); y2 = min(h - 1, y2)
+            x1 = max(0, x1)
+            y1 = max(0, y1)
+            x2 = min(w - 1, x2)
+            y2 = min(h - 1, y2)
             dets.append(Detection(x1, y1, x2, y2, score=score))
         return dets

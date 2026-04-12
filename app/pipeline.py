@@ -61,6 +61,8 @@ class FaceAnalyticsPipeline:
                 log.warning("Event logger init failed: %s", e)
 
         self.display_cfg = config.get('display', {})
+        # Expression cache age threshold (run expression every N frames per tracked face)
+        self._expr_cache_max_age = 5
         self._frame_results = []
 
     def process_frame(self, frame):
@@ -92,7 +94,7 @@ class FaceAnalyticsPipeline:
             expr_result = ExpressionResult(expression='', score=0.0)
             if self.expression_analyzer and self.expression_enabled:
                 cached = self._cache.get(track_id, {})
-                if 'expression' not in cached or cached.get('expr_age', 0) >= 5:
+                if 'expression' not in cached or cached.get('expr_age', 0) >= self._expr_cache_max_age:
                     try:
                         expr_result = self.expression_analyzer.predict(face_crop)
                         if track_id not in self._cache:

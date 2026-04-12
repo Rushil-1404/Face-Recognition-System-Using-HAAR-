@@ -78,7 +78,6 @@ def main():
         else:
             log.warning("Model not found at %s. Training on full dataset (no split).", model_path)
             rec.train(images, labels)
-            rec.set_recognizer_trained = True
 
     elif args.backend == 'embedding':
         from core.recognition.embedding_recognizer import EmbeddingRecognizer
